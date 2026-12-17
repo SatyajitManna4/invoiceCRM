@@ -37,6 +37,8 @@
 
         <label for="am">Amount</label>
         <input type="text" id="am" name="amount">
+
+        <button>Submit</button>
     </form>
 
     <a href="<?= base_url('preview') ?>">preview</a>
