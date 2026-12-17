@@ -50,23 +50,6 @@ class InvoceDetails extends Migration
                 'null' => false
             ],
 
-            's_no' => [
-                'type' => 'INT',
-                'auto_increment' => true,
-                'null' => false,
-            ],
-
-            'des_of_service' => [
-                'type' => 'VARCHAR',
-                'constraint' => '300',
-                'null' => false,
-            ],
-
-            'amount' => [
-                'type' => 'DECIMAL',
-                'constraint' => '10,2',
-                'null' => false
-            ]
         ]);
 
         $this->forge->addPrimaryKey('invoice_no');

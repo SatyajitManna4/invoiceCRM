@@ -1,0 +1,45 @@
+CRITICAL - 2026-12-17 09:40:06 --> ErrorException: Undefined variable $invoice_no
+[Method: GET, Route: preview]
+in APPPATH\Views\invoice\invoice.php on line 249.
+ 1 APPPATH\Views\invoice\invoice.php(249): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice_no', 'C:\\laragon\\www\\invoiceCRM\\app\\Views\\invoice\\invoice.php', 249)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\laragon\\www\\invoiceCRM\\app\\Views\\invoice\\invoice.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('invoice/invoice', [], true)
+ 5 APPPATH\Controllers\InvoiceController.php(49): view('invoice/invoice')
+ 6 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\InvoiceController->preview()
+ 7 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 8 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\invoiceCRM\\public\\index.php')
+CRITICAL - 2026-12-17 09:44:06 --> ErrorException: Undefined variable $invoice_no
+[Method: GET, Route: preview]
+in APPPATH\Views\invoice\invoice.php on line 249.
+ 1 APPPATH\Views\invoice\invoice.php(249): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice_no', 'C:\\laragon\\www\\invoiceCRM\\app\\Views\\invoice\\invoice.php', 249)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\laragon\\www\\invoiceCRM\\app\\Views\\invoice\\invoice.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('invoice/invoice', [], true)
+ 5 APPPATH\Controllers\InvoiceController.php(49): view('invoice/invoice')
+ 6 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\InvoiceController->preview()
+ 7 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 8 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\invoiceCRM\\public\\index.php')
+CRITICAL - 2026-12-17 09:50:53 --> ErrorException: Undefined variable $invoice_no
+[Method: GET, Route: preview]
+in APPPATH\Views\invoice\invoice.php on line 249.
+ 1 APPPATH\Views\invoice\invoice.php(249): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $invoice_no', 'C:\\laragon\\www\\invoiceCRM\\app\\Views\\invoice\\invoice.php', 249)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\laragon\\www\\invoiceCRM\\app\\Views\\invoice\\invoice.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('invoice/invoice', [], true)
+ 5 APPPATH\Controllers\InvoiceController.php(49): view('invoice/invoice')
+ 6 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\InvoiceController->preview()
+ 7 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\InvoiceController))
+ 8 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\invoiceCRM\\public\\index.php')
