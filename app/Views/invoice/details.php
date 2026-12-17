@@ -29,17 +29,25 @@
         <label for="em">Email</label>
         <input type="text" id="em" name="email"><br><br>
 
+
+
+
         <label for="dos">Description Of Service</label>
         <input type="text" id="dos" name="desof_service"><br><br>
 
         <label for="am">Amount</label>
         <input type="text" id="am" name="amount">
 
+
+
         <button>Submit</button>
     </form>
 
+
+
     <a href="<?= base_url('preview') ?>">preview</a>
 
+    <script src="script.js"></script>
 
 </body>
 

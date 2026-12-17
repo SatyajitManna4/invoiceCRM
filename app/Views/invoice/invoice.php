@@ -235,8 +235,6 @@
 
         </div>
 
-
-
         <!-- INVOICE DETAILS -->
 
         <table>
@@ -246,13 +244,13 @@
                 <td><b>Invoice No.</b></td>
 
                 <td>
-                    <?= esc($invoice_no) ?>
+                    <?= $invoice['invoice_no'] ?>
                 </td>
 
                 <td><b>Invoice Date</b></td>
 
                 <td>
-                    <?= esc($invoice_date) ?>
+                    <?= $invoice['invoice_date'] ?>
                 </td>
 
             </tr>
@@ -263,7 +261,7 @@
                 <td><b>Project Name</b></td>
 
                 <td colspan="3">
-                    <?= esc($project_name) ?>
+                    <?= $invoice['project_name'] ?>
                 </td>
 
             </tr>
@@ -274,7 +272,7 @@
                 <td><b>Project Code</b></td>
 
                 <td colspan="3">
-                    <?= esc($project_code) ?>
+                    <?= $invoice['project_code'] ?>
                 </td>
 
             </tr>
@@ -304,7 +302,7 @@
 
                     <br><br>
 
-                    <?= esc($bill_address) ?>
+                    <?= $invoice['address'] ?>
 
                 </td>
 
@@ -313,13 +311,13 @@
 
                     <b>Phone:</b>
 
-                    <?= esc($contact_phone) ?>
+                    <?= $invoice['phone'] ?>
 
                     <br><br>
 
                     <b>Email:</b>
 
-                    <?= esc($contact_email) ?>
+                    <?= $invoice['email'] ?>
 
                 </td>
 
@@ -368,7 +366,7 @@
 
 
                         <td>
-                            <?= esc($service) ?>
+                            <?= $service['desof_service'] ?>
                         </td>
 
 
