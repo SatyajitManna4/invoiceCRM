@@ -11,9 +11,6 @@
 
     <form action="<?= base_url('details-store') ?>" method="post">
 
-        <label for="in">Invoice Number</label>
-        <input type="text" id="in" name="invoice_no"><br><br>
-
         <label for="pn">Project Number</label>
         <input type="text" id="pn" name="project_name"><br><br>
 

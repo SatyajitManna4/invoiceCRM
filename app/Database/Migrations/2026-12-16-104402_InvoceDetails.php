@@ -11,7 +11,7 @@ class InvoceDetails extends Migration
         $this->forge->addField([
             'invoice_no' => [
                 'type' => 'INT',
-                'auto_incremet' => true
+                'auto_increment' => true
 
             ],
 

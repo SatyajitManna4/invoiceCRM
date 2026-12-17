@@ -20,7 +20,6 @@ class InvoiceController extends BaseController
 
         $datatop = [
 
-            'invoice_no' => $this->request->getPost('invoice_no'),
             'project_name' => $this->request->getPost('project_name'),
             'project_code' => $this->request->getPost('project_code'),
             'invoice_date' => $this->request->getPost('invoice_date'),
