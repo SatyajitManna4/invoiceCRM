@@ -9,7 +9,7 @@
 
 <body>
 
-    <form action="<?= base_url('details-store') ?>" method="">
+    <form action="<?= base_url('details-store') ?>" method="post">
 
         <label for="in">Invoice Number</label>
         <input type="text" id="in" name="invoice_no"><br><br>

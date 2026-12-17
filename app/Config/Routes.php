@@ -6,6 +6,6 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 $routes->get('details', 'InvoiceController::details');
-$routes->get('details-store', 'InvoiceController::detailsstore');
+$routes->post('details-store', 'InvoiceController::detailsstore');
 
 $routes->get('preview', 'InvoiceController::preview');
