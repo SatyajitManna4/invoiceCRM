@@ -54,7 +54,7 @@ class InvoceDetails extends Migration
 
         $this->forge->addPrimaryKey('invoice_no');
 
-
+        $this->forge->addForeignKey('s_no', 'servicedata', 's_no');
 
 
         $this->forge->createTable('InvoceDetails');

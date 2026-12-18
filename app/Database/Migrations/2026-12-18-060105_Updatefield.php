@@ -12,7 +12,6 @@ class Updatefield extends Migration
 
             's_no' => [
                 'type' => 'INT',
-                'auto_increment' => true,
                 'null' => false,
             ],
         ];

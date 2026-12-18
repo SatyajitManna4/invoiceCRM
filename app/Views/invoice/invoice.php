@@ -261,7 +261,7 @@
                 <td><b>Project Name</b></td>
 
                 <td colspan="3">
-                    <?= esc($invoce['project_name']) ?>
+                    <?= esc($invoice['project_name']) ?>
                 </td>
 
             </tr>
@@ -366,7 +366,7 @@
 
 
                         <td>
-                            <?= esc($invoice['desof_service']) ?>
+                            <?= esc($service['desof_service']) ?>
                         </td>
 
 
