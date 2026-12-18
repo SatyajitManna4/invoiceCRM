@@ -9,3 +9,4 @@ $routes->get('details', 'InvoiceController::details');
 $routes->post('details-store', 'InvoiceController::detailsstore');
 
 $routes->get('preview', 'InvoiceController::preview');
+$routes->get('preview/(:num)', 'InvoiceController::preview/$1');

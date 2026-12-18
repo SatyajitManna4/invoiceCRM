@@ -6,19 +6,17 @@ use CodeIgniter\Model;
 
 class InvoiceModel extends Model
 {
-    protected $table = 'InvoceDetails';
-    protected $primaryKey = 'invoice_no';
-    protected $allowedFields = [
+    protected $table            = 'invoice_details';
+    protected $primaryKey       = 'invoice_no';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+    protected $useTimestamps    = true;
+    protected $allowedFields    = [
         'project_name',
         'project_code',
         'invoice_date',
-        'address',
-        'phone',
-        'email',
-
+        'billing_address',
+        'contact_phone',
+        'contact_email',
     ];
 }
-
-
-
-?>

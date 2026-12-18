@@ -1,12 +1,14 @@
 <?php
 
 namespace App\Controllers;
+
 use App\Models\InvoiceModel;
 use App\Models\ServiceModel;
+use CodeIgniter\Exceptions\PageNotFoundException;
+use Config\Database;
 
 class InvoiceController extends BaseController
 {
-
     public function details()
     {
         return view('invoice/details');
@@ -14,42 +16,160 @@ class InvoiceController extends BaseController
 
     public function detailsstore()
     {
-
-        $invoice = new InvoiceModel();
-        $service = new ServiceModel();
-
-        $datatop = [
-
-            'project_name' => $this->request->getPost('project_name'),
-            'project_code' => $this->request->getPost('project_code'),
-            'invoice_date' => $this->request->getPost('invoice_date'),
-            'address' => $this->request->getPost('address'),
-            'phone' => $this->request->getPost('phone'),
-            'email' => $this->request->getPost('email'),
+        $rules = [
+            'project_name'    => 'required|max_length[150]',
+            'project_code'    => 'required|max_length[50]',
+            'invoice_date'    => 'required|valid_date[Y-m-d]',
+            'billing_address' => 'required|max_length[250]',
+            'contact_phone'   => 'required|max_length[20]',
+            'contact_email'   => 'required|valid_email|max_length[150]',
         ];
 
-        $databottom = [
+        if (! $this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
 
-            'desof_service' => $this->request->getPost('desof_service'),
-            'amount' => $this->request->getPost('amount'),
+        $serviceItems = $this->extractServiceItems();
+        if ($serviceItems === []) {
+            return redirect()->back()->withInput()->with('errors', [
+                'services' => 'Please provide at least one service description and a valid non-negative amount.',
+            ]);
+        }
 
-
+        $invoiceData = [
+            'project_name'    => trim((string) $this->request->getPost('project_name')),
+            'project_code'    => trim((string) $this->request->getPost('project_code')),
+            'invoice_date'    => trim((string) $this->request->getPost('invoice_date')),
+            'billing_address' => trim((string) $this->request->getPost('billing_address')),
+            'contact_phone'   => trim((string) $this->request->getPost('contact_phone')),
+            'contact_email'   => trim((string) $this->request->getPost('contact_email')),
         ];
 
-        $invoice->insert($datatop);
-        $service->insert($databottom);
+        $db           = Database::connect();
+        $invoiceModel = new InvoiceModel($db);
+        $serviceModel = new ServiceModel($db);
 
+        $db->transBegin();
 
+        $inserted = $invoiceModel->insert($invoiceData);
+        $invoiceNo = (int) $invoiceModel->getInsertID();
 
+        if (! $inserted || $invoiceNo <= 0) {
+            $db->transRollback();
+
+            return redirect()->back()->withInput()->with('errors', [
+                'database' => 'Failed to save invoice details. Please try again.',
+            ]);
+        }
+
+        foreach ($serviceItems as $item) {
+            $serviceInserted = $serviceModel->insert([
+                'invoice_no'          => $invoiceNo,
+                'service_description' => $item['service_description'],
+                'service_amount'      => $item['service_amount'],
+            ]);
+
+            if (! $serviceInserted) {
+                $db->transRollback();
+
+                return redirect()->back()->withInput()->with('errors', [
+                    'database' => 'Failed to save service items. Please try again.',
+                ]);
+            }
+        }
+
+        if ($db->transStatus() === false) {
+            $db->transRollback();
+
+            return redirect()->back()->withInput()->with('errors', [
+                'database' => 'Transaction failed while saving invoice.',
+            ]);
+        }
+
+        $db->transCommit();
+
+        return redirect()->to(base_url('preview/' . $invoiceNo));
     }
 
-    public function preview()
+    public function preview(?int $invoiceNo = null)
     {
+        $invoiceModel = new InvoiceModel();
+        $serviceModel = new ServiceModel();
 
+        $invoice = $invoiceNo !== null
+            ? $invoiceModel->find($invoiceNo)
+            : $invoiceModel->orderBy('invoice_no', 'DESC')->first();
 
+        if (! $invoice) {
+            if ($invoiceNo !== null) {
+                throw PageNotFoundException::forPageNotFound("Invoice #{$invoiceNo} not found.");
+            }
+
+            return redirect()->to(base_url('details'))->with('errors', [
+                'preview' => 'No invoices found. Please create an invoice first.',
+            ]);
+        }
+
+        $services = $serviceModel
+            ->where('invoice_no', $invoice['invoice_no'])
+            ->orderBy('service_no', 'ASC')
+            ->findAll();
+
+        $subtotal = 0.0;
+        foreach ($services as $service) {
+            $subtotal += (float) $service['service_amount'];
+        }
+
+        $tax        = 0.0;
+        $grandTotal = $subtotal + $tax;
+
+        return view('invoice/invoice', [
+            'invoice'     => $invoice,
+            'services'    => $services,
+            'subtotal'    => $subtotal,
+            'tax'         => $tax,
+            'grand_total' => $grandTotal,
+        ]);
     }
 
+    /**
+     * Normalize single or multiple posted service rows into validated pairs.
+     *
+     * @return list<array{service_description: string, service_amount: string}>
+     */
+    private function extractServiceItems(): array
+    {
+        $descriptions = $this->request->getPost('service_description');
+        $amounts      = $this->request->getPost('service_amount');
 
+        if (! is_array($descriptions)) {
+            $descriptions = [$descriptions];
+        }
+        if (! is_array($amounts)) {
+            $amounts = [$amounts];
+        }
+
+        $items = [];
+        $count = max(count($descriptions), count($amounts));
+
+        for ($i = 0; $i < $count; $i++) {
+            $description = trim((string) ($descriptions[$i] ?? ''));
+            $rawAmount   = trim((string) ($amounts[$i] ?? ''));
+
+            if ($description === '' && $rawAmount === '') {
+                continue;
+            }
+
+            if ($description === '' || ! is_numeric($rawAmount) || (float) $rawAmount < 0) {
+                return [];
+            }
+
+            $items[] = [
+                'service_description' => mb_substr($description, 0, 300),
+                'service_amount'      => number_format((float) $rawAmount, 2, '.', ''),
+            ];
+        }
+
+        return $items;
+    }
 }
-
-?>

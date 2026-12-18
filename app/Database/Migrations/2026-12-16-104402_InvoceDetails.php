@@ -10,61 +10,57 @@ class InvoceDetails extends Migration
     {
         $this->forge->addField([
             'invoice_no' => [
-                'type' => 'INT',
-                'auto_increment' => true
-
+                'type'           => 'INT',
+                'constraint'     => 11,
+                'unsigned'       => true,
+                'auto_increment' => true,
             ],
-
             'project_name' => [
-                'type' => 'VARCHAR',
+                'type'       => 'VARCHAR',
                 'constraint' => 150,
-                'null' => false
-
+                'null'       => false,
             ],
-
             'project_code' => [
-                'type' => 'VARCHAR',
+                'type'       => 'VARCHAR',
                 'constraint' => 50,
-                'null' => false
+                'null'       => false,
             ],
-
             'invoice_date' => [
                 'type' => 'DATE',
-                'null' => false
+                'null' => false,
             ],
-
-            'address' => [
-                'type' => 'VARCHAR',
+            'billing_address' => [
+                'type'       => 'VARCHAR',
                 'constraint' => 250,
-                'null' => false
+                'null'       => false,
             ],
-            'phone' => [
-                'type' => 'INT',
+            'contact_phone' => [
+                'type'       => 'VARCHAR',
                 'constraint' => 20,
-                'null' => false
+                'null'       => false,
             ],
-
-            'email' => [
-                'type' => 'VARCHAR',
+            'contact_email' => [
+                'type'       => 'VARCHAR',
                 'constraint' => 150,
-                'null' => false
+                'null'       => false,
             ],
-
+            'created_at' => [
+                'type' => 'DATETIME',
+                'null' => true,
+            ],
+            'updated_at' => [
+                'type' => 'DATETIME',
+                'null' => true,
+            ],
         ]);
 
         $this->forge->addPrimaryKey('invoice_no');
-
-        $this->forge->addForeignKey('s_no', 'servicedata', 's_no');
-
-
-        $this->forge->createTable('InvoceDetails');
-
-
-
+        $this->forge->createTable('invoice_details', true);
     }
 
     public function down()
     {
-        //
+        $this->forge->dropTable('invoice_details', true);
+        $this->forge->dropTable('InvoceDetails', true);
     }
 }

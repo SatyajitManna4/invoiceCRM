@@ -1,36 +1,31 @@
-const fieldContainer = document.getElementById('fieldContainer');
+const serviceRows = document.getElementById('serviceRows');
+const addServiceBtn = document.getElementById('addServiceBtn');
 
-const addButton = document.getElementById('addButton');
+if (serviceRows && addServiceBtn) {
+    const updateRemoveButtons = () => {
+        const buttons = serviceRows.querySelectorAll('.removeServiceBtn');
+        buttons.forEach((btn) => {
+            btn.disabled = buttons.length <= 1;
+        });
+    };
 
-addButton.addEventListener("click", () => {
+    addServiceBtn.addEventListener('click', () => {
+        const row = document.createElement('div');
+        row.className = 'service-row';
+        row.innerHTML =
+            '<input type="text" name="service_description[]" placeholder="Description of Service" required>' +
+            '<input type="number" step="0.01" min="0" name="service_amount[]" placeholder="Amount" required>' +
+            '<button type="button" class="btn-danger removeServiceBtn">Remove</button>';
+        serviceRows.appendChild(row);
+        updateRemoveButtons();
+    });
 
-    const wrapper = document.createElement("div");
-    wrapper.classList.add("field-wrapper");
+    serviceRows.addEventListener('click', (event) => {
+        if (event.target.classList.contains('removeServiceBtn') && serviceRows.children.length > 1) {
+            event.target.closest('.service-row').remove();
+            updateRemoveButtons();
+        }
+    });
 
-    const newInput = document.createElement("input");
-    newInput.type = 'text';
-
-    const removeButton = document.createElement("button");
-    newInput.innerText = 'Remove';
-    removeButton.classList.add("removeButton");
-
-    wrapper.appendChild(newInput);
-    wrapper.appendChild(removeButton);
-
-    fieldContainer.appendChild(wrapper);
-
-    removeButton.addEventListener("click", () => {
-        fieldContainer.removeChild(wrapper);
-    })
-
-})
-
-
-
-document.querySelectorAll(".removeButton").forEach((button) => {
-
-    button.addEventListener("click", (e) => {
-        const wrapper = e.target.parentElement;
-        fieldContainer.removeChild(wrapper);
-    })
-})
+    updateRemoveButtons();
+}

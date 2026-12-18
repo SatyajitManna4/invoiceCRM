@@ -151,15 +151,22 @@
 
         /* PRINT BUTTON */
 
-        .print-btn {
-            display: block;
+        .actions-bar {
+            text-align: center;
             margin: 20px auto;
+        }
+
+        .print-btn {
+            display: inline-block;
+            margin: 0 6px;
             padding: 12px 25px;
             background: #24557d;
             color: white;
             border: none;
             border-radius: 5px;
             cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
         }
 
 
@@ -184,6 +191,7 @@
                 padding: 0;
             }
 
+            .actions-bar,
             .print-btn {
                 display: none;
             }
@@ -302,7 +310,7 @@
 
                     <br><br>
 
-                    <?= esc($invoice['address']) ?>
+                    <?= esc($invoice['billing_address']) ?>
 
                 </td>
 
@@ -311,13 +319,13 @@
 
                     <b>Phone:</b>
 
-                    <?= esc($invoice['phone']) ?>
+                    <?= esc($invoice['contact_phone']) ?>
 
                     <br><br>
 
                     <b>Email:</b>
 
-                    <?= esc($invoice['email']) ?>
+                    <?= esc($invoice['contact_email']) ?>
 
                 </td>
 
@@ -356,29 +364,41 @@
 
             <tbody>
 
-                <?php foreach ($services as $key => $service): ?>
+                <?php if ($services === []): ?>
 
                     <tr>
 
-                        <td>
-                            <?= $key + 1 ?>
-                        </td>
-
-
-                        <td>
-                            <?= esc($service['desof_service']) ?>
-                        </td>
-
-
-                        <td class="right">
-
-                            <?= number_format((float) $amounts[$key], 2) ?>
-
-                        </td>
+                        <td colspan="3" style="text-align: center;">No service items found.</td>
 
                     </tr>
 
-                <?php endforeach; ?>
+                <?php else: ?>
+
+                    <?php foreach ($services as $key => $service): ?>
+
+                        <tr>
+
+                            <td>
+                                <?= $key + 1 ?>
+                            </td>
+
+
+                            <td>
+                                <?= esc($service['service_description']) ?>
+                            </td>
+
+
+                            <td class="right">
+
+                                <?= number_format((float) $service['service_amount'], 2) ?>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                <?php endif; ?>
 
             </tbody>
 
@@ -447,13 +467,16 @@
 
 
 
-    <!-- PRINT BUTTON -->
+    <!-- ACTIONS -->
 
-    <button class="print-btn" onclick="window.print()">
-
-        Print / Save PDF
-
-    </button>
+    <div class="actions-bar">
+        <button class="print-btn" onclick="window.print()">
+            Print / Save PDF
+        </button>
+        <a href="<?= base_url('details') ?>" class="print-btn">
+            Create New Invoice
+        </a>
+    </div>
 
 
 </body>
