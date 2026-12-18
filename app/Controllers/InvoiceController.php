@@ -39,15 +39,16 @@ class InvoiceController extends BaseController
         $invoice->insert($datatop);
         $service->insert($databottom);
 
-    }
 
+
+    }
 
     public function preview()
     {
 
-        return view('invoice/invoice');
 
     }
+
 
 }
 

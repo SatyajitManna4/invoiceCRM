@@ -53,7 +53,13 @@ class InvoceDetails extends Migration
         ]);
 
         $this->forge->addPrimaryKey('invoice_no');
+
+
+
+
         $this->forge->createTable('InvoceDetails');
+
+
 
     }
 

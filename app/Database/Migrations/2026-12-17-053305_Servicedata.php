@@ -30,6 +30,8 @@ class Servicedata extends Migration
         ]);
 
         $this->forge->addPrimaryKey('s_no');
+
+
         $this->forge->createTable('servicedata');
     }
 
