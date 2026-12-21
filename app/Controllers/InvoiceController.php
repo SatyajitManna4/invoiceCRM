@@ -181,4 +181,16 @@ class InvoiceController extends BaseController
 
         return view('invoice/history', $data);
     }
+
+    public function delete($id)
+    {
+        $invoiceModel = new InvoiceModel();
+
+        $invoiceModel->delete($id);
+
+        return redirect()->to(base_url('history'));
+
+
+
+    }
 }

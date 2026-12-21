@@ -127,6 +127,7 @@
                         <th>PROJECT CODE</th>
                         <th>PHONE</th>
                         <th>EMAIL</th>
+                        <th>ACTION</th>
 
                     </tr>
                 </thead>
@@ -140,6 +141,13 @@
                             <td><?= esc($invoice['project_code']) ?></td>
                             <td><?= esc($invoice['contact_phone']) ?></td>
                             <td><?= esc($invoice['contact_email']) ?></td>
+                            <td>
+                                <form action="<?= base_url('history/delete/' . $invoice['invoice_no']) ?>" method="POST">
+                                    <?= csrf_field() ?>
+
+                                    <button class="btn-danger">DELETE</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

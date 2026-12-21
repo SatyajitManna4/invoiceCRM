@@ -153,7 +153,7 @@
                     <tr>
                         <td><label for="pc">Project Code</label></td>
                         <td><input type="text" id="pc" name="project_code" value="<?= esc(old('project_code')) ?>"
-                                required></td>
+                                required minlength="5" maxlength="5"></td>
                     </tr>
                     <tr>
                         <td><label for="ind">Invoice Date</label></td>
@@ -168,7 +168,7 @@
                     <tr>
                         <td><label for="ph">Contact Phone</label></td>
                         <td><input type="tel" id="ph" name="contact_phone" value="<?= esc(old('contact_phone')) ?>"
-                                required></td>
+                                required minlength="10" maxlength="10"></td>
                     </tr>
                     <tr>
                         <td><label for="em">Contact Email</label></td>

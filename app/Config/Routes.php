@@ -12,3 +12,5 @@ $routes->get('preview', 'InvoiceController::preview');
 $routes->get('preview/(:num)', 'InvoiceController::preview/$1');
 
 $routes->get('history', 'Invoicecontroller::history');
+
+$routes->post('history/delete/(:num)', 'InvoiceController::delete/$1');
