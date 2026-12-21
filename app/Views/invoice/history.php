@@ -112,6 +112,29 @@
             align-items: center;
             margin-top: 16px;
         }
+
+        .table th {
+            white-space: nowrap;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            background-color: #1e293b;
+            color: #ffffff;
+            vertical-align: middle;
+        }
+
+        .print-btn {
+            display: inline-block;
+            margin: 0 6px;
+            padding: 8px 14px;
+            background: #24557d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
     </style>
 </head>
 
@@ -151,6 +174,10 @@
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
+
+            </table><br>
+
+            <a href="<?= base_url('details') ?>" class="print-btn">back</a>
 
 </body>
 
