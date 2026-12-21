@@ -10,3 +10,5 @@ $routes->post('details-store', 'InvoiceController::detailsstore');
 
 $routes->get('preview', 'InvoiceController::preview');
 $routes->get('preview/(:num)', 'InvoiceController::preview/$1');
+
+$routes->get('history', 'Invoicecontroller::history');

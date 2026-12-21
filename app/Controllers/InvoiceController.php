@@ -17,15 +17,15 @@ class InvoiceController extends BaseController
     public function detailsstore()
     {
         $rules = [
-            'project_name'    => 'required|max_length[150]',
-            'project_code'    => 'required|max_length[50]',
-            'invoice_date'    => 'required|valid_date[Y-m-d]',
+            'project_name' => 'required|max_length[150]',
+            'project_code' => 'required|max_length[50]',
+            'invoice_date' => 'required|valid_date[Y-m-d]',
             'billing_address' => 'required|max_length[250]',
-            'contact_phone'   => 'required|max_length[20]',
-            'contact_email'   => 'required|valid_email|max_length[150]',
+            'contact_phone' => 'required|max_length[20]',
+            'contact_email' => 'required|valid_email|max_length[150]',
         ];
 
-        if (! $this->validate($rules)) {
+        if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
@@ -37,15 +37,15 @@ class InvoiceController extends BaseController
         }
 
         $invoiceData = [
-            'project_name'    => trim((string) $this->request->getPost('project_name')),
-            'project_code'    => trim((string) $this->request->getPost('project_code')),
-            'invoice_date'    => trim((string) $this->request->getPost('invoice_date')),
+            'project_name' => trim((string) $this->request->getPost('project_name')),
+            'project_code' => trim((string) $this->request->getPost('project_code')),
+            'invoice_date' => trim((string) $this->request->getPost('invoice_date')),
             'billing_address' => trim((string) $this->request->getPost('billing_address')),
-            'contact_phone'   => trim((string) $this->request->getPost('contact_phone')),
-            'contact_email'   => trim((string) $this->request->getPost('contact_email')),
+            'contact_phone' => trim((string) $this->request->getPost('contact_phone')),
+            'contact_email' => trim((string) $this->request->getPost('contact_email')),
         ];
 
-        $db           = Database::connect();
+        $db = Database::connect();
         $invoiceModel = new InvoiceModel($db);
         $serviceModel = new ServiceModel($db);
 
@@ -54,7 +54,7 @@ class InvoiceController extends BaseController
         $inserted = $invoiceModel->insert($invoiceData);
         $invoiceNo = (int) $invoiceModel->getInsertID();
 
-        if (! $inserted || $invoiceNo <= 0) {
+        if (!$inserted || $invoiceNo <= 0) {
             $db->transRollback();
 
             return redirect()->back()->withInput()->with('errors', [
@@ -64,12 +64,12 @@ class InvoiceController extends BaseController
 
         foreach ($serviceItems as $item) {
             $serviceInserted = $serviceModel->insert([
-                'invoice_no'          => $invoiceNo,
+                'invoice_no' => $invoiceNo,
                 'service_description' => $item['service_description'],
-                'service_amount'      => $item['service_amount'],
+                'service_amount' => $item['service_amount'],
             ]);
 
-            if (! $serviceInserted) {
+            if (!$serviceInserted) {
                 $db->transRollback();
 
                 return redirect()->back()->withInput()->with('errors', [
@@ -100,7 +100,7 @@ class InvoiceController extends BaseController
             ? $invoiceModel->find($invoiceNo)
             : $invoiceModel->orderBy('invoice_no', 'DESC')->first();
 
-        if (! $invoice) {
+        if (!$invoice) {
             if ($invoiceNo !== null) {
                 throw PageNotFoundException::forPageNotFound("Invoice #{$invoiceNo} not found.");
             }
@@ -120,14 +120,14 @@ class InvoiceController extends BaseController
             $subtotal += (float) $service['service_amount'];
         }
 
-        $tax        = 0.0;
+        $tax = 0.0;
         $grandTotal = $subtotal + $tax;
 
         return view('invoice/invoice', [
-            'invoice'     => $invoice,
-            'services'    => $services,
-            'subtotal'    => $subtotal,
-            'tax'         => $tax,
+            'invoice' => $invoice,
+            'services' => $services,
+            'subtotal' => $subtotal,
+            'tax' => $tax,
             'grand_total' => $grandTotal,
         ]);
     }
@@ -140,12 +140,12 @@ class InvoiceController extends BaseController
     private function extractServiceItems(): array
     {
         $descriptions = $this->request->getPost('service_description');
-        $amounts      = $this->request->getPost('service_amount');
+        $amounts = $this->request->getPost('service_amount');
 
-        if (! is_array($descriptions)) {
+        if (!is_array($descriptions)) {
             $descriptions = [$descriptions];
         }
-        if (! is_array($amounts)) {
+        if (!is_array($amounts)) {
             $amounts = [$amounts];
         }
 
@@ -154,22 +154,31 @@ class InvoiceController extends BaseController
 
         for ($i = 0; $i < $count; $i++) {
             $description = trim((string) ($descriptions[$i] ?? ''));
-            $rawAmount   = trim((string) ($amounts[$i] ?? ''));
+            $rawAmount = trim((string) ($amounts[$i] ?? ''));
 
             if ($description === '' && $rawAmount === '') {
                 continue;
             }
 
-            if ($description === '' || ! is_numeric($rawAmount) || (float) $rawAmount < 0) {
+            if ($description === '' || !is_numeric($rawAmount) || (float) $rawAmount < 0) {
                 return [];
             }
 
             $items[] = [
                 'service_description' => mb_substr($description, 0, 300),
-                'service_amount'      => number_format((float) $rawAmount, 2, '.', ''),
+                'service_amount' => number_format((float) $rawAmount, 2, '.', ''),
             ];
         }
 
         return $items;
+    }
+
+    public function history()
+    {
+        $invoiceModel = new InvoiceModel();
+
+        $data['invoiceModel'] = $invoiceModel->findAll();
+
+        return view('invoice/history', $data);
     }
 }

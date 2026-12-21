@@ -473,6 +473,7 @@
         <button class="print-btn" onclick="window.print()">
             Print / Save PDF
         </button>
+
         <a href="<?= base_url('details') ?>" class="print-btn">
             Create New Invoice
         </a>

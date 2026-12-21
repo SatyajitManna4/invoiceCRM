@@ -110,6 +110,19 @@
             align-items: center;
             margin-top: 16px;
         }
+
+        .print-btn {
+            display: inline-block;
+            margin: 0 6px;
+            padding: 8px 14px;
+            background: #24557d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
     </style>
 </head>
 
@@ -134,27 +147,33 @@
                 <table>
                     <tr>
                         <td><label for="pn">Project Name</label></td>
-                        <td><input type="text" id="pn" name="project_name" value="<?= esc(old('project_name')) ?>" required></td>
+                        <td><input type="text" id="pn" name="project_name" value="<?= esc(old('project_name')) ?>"
+                                required></td>
                     </tr>
                     <tr>
                         <td><label for="pc">Project Code</label></td>
-                        <td><input type="text" id="pc" name="project_code" value="<?= esc(old('project_code')) ?>" required></td>
+                        <td><input type="text" id="pc" name="project_code" value="<?= esc(old('project_code')) ?>"
+                                required></td>
                     </tr>
                     <tr>
                         <td><label for="ind">Invoice Date</label></td>
-                        <td><input type="date" id="ind" name="invoice_date" value="<?= esc(old('invoice_date')) ?>" required></td>
+                        <td><input type="date" id="ind" name="invoice_date" value="<?= esc(old('invoice_date')) ?>"
+                                required></td>
                     </tr>
                     <tr>
                         <td><label for="ad">Billing Address</label></td>
-                        <td><input type="text" id="ad" name="billing_address" value="<?= esc(old('billing_address')) ?>" required></td>
+                        <td><input type="text" id="ad" name="billing_address" value="<?= esc(old('billing_address')) ?>"
+                                required></td>
                     </tr>
                     <tr>
                         <td><label for="ph">Contact Phone</label></td>
-                        <td><input type="tel" id="ph" name="contact_phone" value="<?= esc(old('contact_phone')) ?>" required></td>
+                        <td><input type="tel" id="ph" name="contact_phone" value="<?= esc(old('contact_phone')) ?>"
+                                required></td>
                     </tr>
                     <tr>
                         <td><label for="em">Contact Email</label></td>
-                        <td><input type="email" id="em" name="contact_email" value="<?= esc(old('contact_email')) ?>" required></td>
+                        <td><input type="email" id="em" name="contact_email" value="<?= esc(old('contact_email')) ?>"
+                                required></td>
                     </tr>
                     <tr>
                         <td colspan="2">
@@ -162,16 +181,18 @@
                             <div id="serviceRows">
                                 <?php
                                 $oldDescriptions = old('service_description');
-                                $oldAmounts      = old('service_amount');
-                                if (! is_array($oldDescriptions) || $oldDescriptions === []) {
+                                $oldAmounts = old('service_amount');
+                                if (!is_array($oldDescriptions) || $oldDescriptions === []) {
                                     $oldDescriptions = [''];
-                                    $oldAmounts      = [''];
+                                    $oldAmounts = [''];
                                 }
                                 ?>
                                 <?php foreach ($oldDescriptions as $index => $oldDesc): ?>
                                     <div class="service-row">
-                                        <input type="text" name="service_description[]" placeholder="Description of Service" value="<?= esc($oldDesc) ?>" required>
-                                        <input type="number" step="0.01" min="0" name="service_amount[]" placeholder="Amount" value="<?= esc($oldAmounts[$index] ?? '') ?>" required>
+                                        <input type="text" name="service_description[]" placeholder="Description of Service"
+                                            value="<?= esc($oldDesc) ?>" required>
+                                        <input type="number" step="0.01" min="0" name="service_amount[]"
+                                            placeholder="Amount" value="<?= esc($oldAmounts[$index] ?? '') ?>" required>
                                         <button type="button" class="btn-danger removeServiceBtn">Remove</button>
                                     </div>
                                 <?php endforeach; ?>
@@ -183,6 +204,8 @@
 
                 <div class="actions">
                     <a href="<?= base_url('preview') ?>">Preview Latest Invoice</a>
+                    <a href="<?= base_url('history') ?>" class="print-btn">History</a>
+
                     <button type="submit">Submit</button>
                 </div>
             </form>
