@@ -477,6 +477,9 @@
         <a href="<?= base_url('details') ?>" class="print-btn">
             Create New Invoice
         </a>
+
+        <a href="<?= base_url('invoice/download/' . $invoice['invoice_no']) ?>" class="print-btn">Download The
+            Invoice</a>
     </div>
 
 

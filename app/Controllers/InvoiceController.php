@@ -6,6 +6,9 @@ use App\Models\InvoiceModel;
 use App\Models\ServiceModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Config\Database;
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
 
 class InvoiceController extends BaseController
 {
@@ -17,12 +20,13 @@ class InvoiceController extends BaseController
     public function detailsstore()
     {
         $rules = [
-            'project_name' => 'required|max_length[150]',
+            'project_name' => 'required|alpha_space|min_length[1]|max_length[100]',
             'project_code' => 'required|max_length[50]',
             'invoice_date' => 'required|valid_date[Y-m-d]',
             'billing_address' => 'required|max_length[250]',
-            'contact_phone' => 'required|max_length[20]',
+            'contact_phone' => 'required|min_length[10]|max_length[10]',
             'contact_email' => 'required|valid_email|max_length[150]',
+
         ];
 
         if (!$this->validate($rules)) {
@@ -87,6 +91,7 @@ class InvoiceController extends BaseController
         }
 
         $db->transCommit();
+
 
         return redirect()->to(base_url('preview/' . $invoiceNo));
     }
@@ -190,7 +195,67 @@ class InvoiceController extends BaseController
 
         return redirect()->to(base_url('history'));
 
+    }
+
+    public function download($id)
+    {
+
+        $invoiceModel = new InvoiceModel();
+        $serviceModel = new ServiceModel();
 
 
+        $invoice = $invoiceModel->find($id);
+
+        if (!$invoice) {
+            throw new PageNotFoundException(
+                'Invoice not found'
+            );
+        }
+
+
+        $services = $serviceModel
+            ->where('invoice_no', $id)
+            ->findAll();
+
+        $subtotal = 0.0;
+        foreach ($services as $service) {
+            $subtotal += (float) $service['service_amount'];
+        }
+
+        $tax = 0.0;
+        $grandTotal = $subtotal + $tax;
+
+
+        $data = [
+            'invoice' => $invoice,
+            'services' => $services,
+            'subtotal' => $subtotal,
+            'tax' => $tax,
+            'grand_total' => $grandTotal,
+        ];
+
+
+        $html = view('invoice/invoice', $data);
+
+        $options = new Options();
+        $options->set('defaultFont', 'DejaVu Sans');
+        $options->set('isRemoteEnabled', true);
+
+
+
+        $dompdf = new Dompdf($options);
+
+
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+
+
+        $dompdf->render();
+
+
+        $dompdf->stream(
+            'Invoice_' . $id . '.pdf',
+            ['Attachment' => true]
+        );
     }
 }
