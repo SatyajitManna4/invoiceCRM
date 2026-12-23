@@ -137,11 +137,7 @@ class InvoiceController extends BaseController
         ]);
     }
 
-    /**
-     * Normalize single or multiple posted service rows into validated pairs.
-     *
-     * @return list<array{service_description: string, service_amount: string}>
-     */
+
     private function extractServiceItems(): array
     {
         $descriptions = $this->request->getPost('service_description');
