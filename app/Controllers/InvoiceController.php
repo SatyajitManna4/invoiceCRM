@@ -14,14 +14,21 @@ class InvoiceController extends BaseController
 {
     public function details()
     {
-        return view('invoice/details');
+        $invoiceModel = new InvoiceModel();
+        $lastInvoice = $invoiceModel->selectMax('invoice_no')->first();
+        $nextInvoiceNo = ((int) ($lastInvoice['invoice_no'] ?? 0)) + 1;
+
+        $nextProjectCode = 'SE-PRJ-' . str_pad((string) $nextInvoiceNo, 4, '0', STR_PAD_LEFT);
+
+        return view('invoice/details', [
+            'nextProjectCode' => $nextProjectCode,
+        ]);
     }
 
     public function detailsstore()
     {
         $rules = [
             'project_name' => 'required|alpha_space|min_length[1]|max_length[100]',
-            'project_code' => 'required|max_length[50]',
             'invoice_date' => 'required|valid_date[Y-m-d]',
             'billing_address' => 'required|max_length[250]',
             'contact_phone' => 'required|min_length[10]|max_length[10]',
@@ -44,7 +51,6 @@ class InvoiceController extends BaseController
 
         $invoiceData = [
             'project_name' => trim((string) $this->request->getPost('project_name')),
-            'project_code' => trim((string) $this->request->getPost('project_code')),
             'invoice_date' => trim((string) $this->request->getPost('invoice_date')),
             'billing_address' => trim((string) $this->request->getPost('billing_address')),
             'contact_phone' => trim((string) $this->request->getPost('contact_phone')),
@@ -65,6 +71,18 @@ class InvoiceController extends BaseController
 
             return redirect()->back()->withInput()->with('errors', [
                 'database' => 'Failed to save invoice details. Please try again.',
+            ]);
+        }
+
+        $projectCode = 'SE-PRJ-' . str_pad((string) $invoiceNo, 4, '0', STR_PAD_LEFT);
+        $codeUpdated = $invoiceModel->update($invoiceNo, [
+            'project_code' => $projectCode,
+        ]);
+
+        if (!$codeUpdated) {
+            $db->transRollback();
+            return redirect()->back()->withInput()->with('errors', [
+                'database' => 'Failed to generate project code. Please try again.',
             ]);
         }
 

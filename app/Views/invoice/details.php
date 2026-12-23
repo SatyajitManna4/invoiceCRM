@@ -150,11 +150,15 @@
                         <td><input type="text" id="pn" name="project_name" value="<?= esc(old('project_name')) ?>"
                                 required></td>
                     </tr>
+
                     <tr>
                         <td><label for="pc">Project Code</label></td>
-                        <td><input type="text" id="pc" name="project_code" value="<?= esc(old('project_code')) ?>"
-                                required minlength="5" maxlength="5"></td>
+                        <td>
+                            <input type="text" id="pc" name="project_code" value="<?= esc($nextProjectCode ?? '') ?>"
+                                readonly style="background-color: offwhite; color: midgrey; cursor: not-allowed;">
+                        </td>
                     </tr>
+
                     <tr>
                         <td><label for="ind">Invoice Date</label></td>
                         <td><input type="date" id="ind" name="invoice_date" value="<?= esc(old('invoice_date')) ?>"
@@ -229,7 +233,7 @@
                 row.className = 'service-row';
                 row.innerHTML =
                     '<input type="text" name="service_description[]" placeholder="Description of Service" required>' +
-                    '<input type="number" step="0.01" min="0" name="service_amount[]" placeholder="Amount" required>' +
+                    '<input type="number" step="any" inputmode="decimal" min="0" name="service_amount[]" placeholder="Amount" required>' +
                     '<button type="button" class="btn-danger removeServiceBtn">Remove</button>';
                 serviceRows.appendChild(row);
                 updateRemoveButtons();
