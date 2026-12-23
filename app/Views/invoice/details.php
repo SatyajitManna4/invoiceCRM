@@ -191,7 +191,7 @@
                                     <div class="service-row">
                                         <input type="text" name="service_description[]" placeholder="Description of Service"
                                             value="<?= esc($oldDesc) ?>" required>
-                                        <input type="number" step="0.01" min="0" name="service_amount[]"
+                                        <input type="number" step="any" inputmode="decimal" min="0" name="service_amount[]"
                                             placeholder="Amount" value="<?= esc($oldAmounts[$index] ?? '') ?>" required>
                                         <button type="button" class="btn-danger removeServiceBtn">Remove</button>
                                     </div>
@@ -203,7 +203,7 @@
                 </table>
 
                 <div class="actions">
-                    <a href="<?= base_url('preview') ?>">Preview Latest Invoice</a>
+                    <a href="<?= base_url('preview') ?>" class="print-btn">Preview Latest Invoice</a>
                     <a href="<?= base_url('history') ?>" class="print-btn">History</a>
 
                     <button type="submit">Submit</button>

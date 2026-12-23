@@ -26,6 +26,8 @@ class InvoiceController extends BaseController
             'billing_address' => 'required|max_length[250]',
             'contact_phone' => 'required|min_length[10]|max_length[10]',
             'contact_email' => 'required|valid_email|max_length[150]',
+            'service_description.*' => 'required|string|min_length[1]|max_length[500]',
+            'service_amount.*' => 'required|decimal|greater_than[0]'
 
         ];
 
