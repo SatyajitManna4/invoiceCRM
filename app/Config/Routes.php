@@ -3,7 +3,7 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
+$routes->get('/', 'InvoiceController::details');
 
 $routes->get('details', 'InvoiceController::details');
 $routes->post('details-store', 'InvoiceController::detailsstore');
