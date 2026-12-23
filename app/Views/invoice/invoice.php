@@ -15,7 +15,7 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: DejaVu Sans, sans-serif;
             background: #f4f4f4;
             padding: 20px;
             color: #333;
